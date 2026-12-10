@@ -8,7 +8,6 @@ import {
 	GithubIcon,
 	GlobeIcon,
 	HistoryIcon,
-	ModrinthIcon,
 	PackageOpenIcon,
 	PlayIcon,
 	RefreshCwIcon,
@@ -850,9 +849,7 @@ onMounted(async () => {
 					</button>
 				</div>
 				<p class="terrarium-hero__powered">
-					<span>Launcher powered by</span>
-					<ModrinthIcon class="terrarium-hero__powered-icon" />
-					<span>Modrinth</span>
+					<span>Based on the open-source Modrinth App (GPL-3.0)</span>
 				</p>
 			</div>
 

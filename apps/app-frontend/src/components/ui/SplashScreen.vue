@@ -7,9 +7,7 @@
 				<span v-if="message">{{ message }}</span>
 			</div>
 			<div class="powered-by" data-tauri-drag-region>
-				<span>Launcher powered by</span>
-				<ModrinthIcon class="powered-by__icon" />
-				<span>Modrinth</span>
+				<span>Based on the open-source Modrinth App (GPL-3.0)</span>
 			</div>
 			<div class="gradient-bg" data-tauri-drag-region></div>
 			<div class="base-bg"></div>
@@ -18,7 +16,6 @@
 </template>
 
 <script setup>
-import { ModrinthIcon } from '@modrinth/assets'
 import { injectLoadingState } from '@modrinth/ui'
 import { onMounted, ref, watch } from 'vue'
 

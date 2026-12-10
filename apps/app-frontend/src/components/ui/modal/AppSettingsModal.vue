@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import terrariumLogo from '@/assets/terrarium/logo.gif'
 import {
 	CoffeeIcon,
 	GaugeIcon,
 	HeartHandshakeIcon,
 	LanguagesIcon,
 	LightBulbIcon,
-	ModrinthIcon,
 	PaintbrushIcon,
 	RefreshCwIcon,
 	Settings2Icon,
@@ -327,7 +327,7 @@ const messages = defineMessages({
 	},
 	appVersion: {
 		id: 'app.settings.app-version',
-		defaultMessage: 'Modrinth App {version}',
+		defaultMessage: 'Terrarium Launcher {version}',
 	},
 	macos: {
 		id: 'app.settings.operating-system.macos',
@@ -388,7 +388,7 @@ const messages = defineMessages({
 						}"
 						@click="devModeCount"
 					>
-						<ModrinthIcon aria-hidden="true" class="w-6 h-6" />
+						<img :src="terrariumLogo" alt="" aria-hidden="true" class="w-6 h-6 object-contain" />
 					</button>
 					<div v-if="appInfo" class="max-w-[200px]">
 						<p class="m-0">

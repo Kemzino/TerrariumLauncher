@@ -1467,7 +1467,7 @@
     "message": "Más antiguos"
   },
   "app.settings.app-version": {
-    "message": "App de Modrinth {version}"
+    "message": "Terrarium Launcher {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Variables de entorno puestas al iniciar una instancia."
