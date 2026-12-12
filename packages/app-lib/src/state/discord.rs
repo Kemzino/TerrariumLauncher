@@ -121,13 +121,13 @@ impl DiscordGuard {
     }
 
     /// A game was started: the status shows it (and the play time) until the game says more in its log.
+    /// The game sets its own status (TerrariumWorld's DiscordPresence), so the launcher's one is taken away while it runs.
     pub async fn game_started(&self, instance_name: &str) -> crate::Result<()> {
-        let text = format!("Запускає {instance_name}");
         *self.game.write().await = Some(GameStatus {
-            text: text.clone(),
+            text: format!("Запускає {instance_name}"),
             started: chrono::Utc::now().timestamp(),
         });
-        self.set_activity(&text, true).await
+        self.clear_activity(true).await
     }
 
     /// The running game changed what it does (joined a server, opened a world).
@@ -144,7 +144,8 @@ impl DiscordGuard {
                 }
             }
         }
-        self.set_activity(text, true).await
+        // the game shows its own status
+        Ok(())
     }
 
     /// Clear the activity entirely ('disabling' the RPC until the next set_activity)
@@ -187,17 +188,9 @@ impl DiscordGuard {
         }
 
         let running_instances = state.process_manager.get_all();
-        if let Some(existing_child) = running_instances.first() {
-            let text = self
-                .game
-                .read()
-                .await
-                .as_ref()
-                .map(|game| game.text.clone())
-                .unwrap_or_else(|| {
-                    format!("Грає в {}", existing_child.instance_name)
-                });
-            self.set_activity(&text, reconnect_if_fail).await?;
+        if !running_instances.is_empty() {
+            // the running game shows its own status
+            self.clear_activity(reconnect_if_fail).await?;
         } else {
             *self.game.write().await = None;
             self.set_activity("У лаунчері", reconnect_if_fail).await?;
